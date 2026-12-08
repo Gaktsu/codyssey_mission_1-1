@@ -587,6 +587,32 @@ textarea {
 }
 
 /* =========================================================
+   13. 스크롤 애니메이션 (Intersection Observer)
+   ========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 움직임 줄이기 설정을 존중 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* =========================================================
    14. 태블릿 (768px 이상): 햄버거 숨기고 가로 메뉴 표시
    ========================================================= */
 @media (min-width: 768px) {
