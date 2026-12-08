@@ -39,6 +39,23 @@
   --transition: 0.3s ease;
 }
 
+/* 다크 테마: data-theme 속성만 바꾸면 변수 값이 교체된다 */
+[data-theme="dark"] {
+  --color-primary: #818cf8;
+  --color-primary-hover: #a5b4fc;
+  --color-bg: #0f172a;
+  --color-bg-alt: #111c33;
+  --color-surface: #1e293b;
+  --color-text: #e5e7eb;
+  --color-text-muted: #94a3b8;
+  --color-border: #334155;
+  --color-error: #f87171;
+  --color-success: #4ade80;
+  --color-header-scrolled: rgba(15, 23, 42, 0.92);
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 12px 28px rgba(0, 0, 0, 0.6);
+}
+
 /* =========================================================
    2. 기본 스타일 (모바일 퍼스트)
    ========================================================= */
