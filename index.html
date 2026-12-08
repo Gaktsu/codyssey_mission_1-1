@@ -14,6 +14,7 @@
   <!-- 모든 스크립트는 defer: HTML 파싱이 끝난 뒤 순서대로 실행된다 -->
   <script src="js/theme.js" defer></script>
   <script src="js/nav.js" defer></script>
+  <script src="js/typing.js" defer></script>
   <script src="js/animation.js" defer></script>
   <script src="js/projects.js" defer></script>
   <script src="js/form.js" defer></script>
@@ -49,7 +50,9 @@
       <div class="container hero__inner">
         <p class="hero__greeting">Hello! 👋</p>
         <h1 class="hero__title">I am <span class="hero__name">Gaktsu</span>.</h1>
-        <p class="hero__subtitle">Frontend Developer</p>
+        <p class="hero__subtitle">
+          <span id="typing-text" class="typing"></span><span class="typing__cursor" aria-hidden="true">|</span>
+        </p>
         <div class="hero__cta">
           <a href="#projects" class="btn btn--primary">View Projects</a>
           <a href="#contact" class="btn btn--outline">Contact</a>

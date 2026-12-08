@@ -306,6 +306,16 @@ textarea {
   color: var(--color-text-muted);
 }
 
+.typing__cursor {
+  animation: blink 0.8s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 .hero__cta {
   display: flex;
   flex-wrap: wrap;
