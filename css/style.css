@@ -160,6 +160,13 @@ textarea {
   transition: background-color var(--transition), box-shadow var(--transition);
 }
 
+/* 스크롤 60px 이상일 때 JS가 .scrolled 를 붙인다 */
+.header.scrolled {
+  background-color: var(--color-header-scrolled);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+}
+
 .nav {
   height: 100%;
   display: flex;
@@ -542,6 +549,41 @@ textarea {
 
 .footer__social a:hover {
   color: var(--color-primary);
+}
+
+/* =========================================================
+   12. 스크롤 탑 버튼
+   ========================================================= */
+.scroll-top {
+  position: fixed;
+  right: var(--space-md);
+  bottom: var(--space-md);
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  box-shadow: var(--shadow-card-hover);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: opacity var(--transition), visibility var(--transition), transform var(--transition),
+    background-color var(--transition);
+  z-index: 90;
+}
+
+/* 스크롤 300px 이상일 때 JS가 .show 를 붙인다 */
+.scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.scroll-top:hover {
+  background-color: var(--color-primary-hover);
 }
 
 /* =========================================================
