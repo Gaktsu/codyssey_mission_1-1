@@ -568,6 +568,14 @@ textarea {
   box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
 }
 
+.form__input.invalid {
+  border-color: var(--color-error);
+}
+
+.form__input.valid {
+  border-color: var(--color-success);
+}
+
 .form__textarea {
   resize: vertical;
 }
@@ -581,6 +589,13 @@ textarea {
 
 .form__submit {
   width: 100%;
+}
+
+.form__success {
+  margin-top: var(--space-md);
+  text-align: center;
+  font-weight: 500;
+  color: var(--color-success);
 }
 
 /* =========================================================
