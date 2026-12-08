@@ -1,18 +1,22 @@
 /**
  * Projects: GitHub API 연동
  * 흐름: 데이터 요청 → state.status 변경(loading/success/error) → render() → 화면 갱신
+ *       필터 버튼 클릭 → state.filter 변경 → render() → 카드 목록 갱신
  */
 {
   const GITHUB_USER = 'Gaktsu';
   const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?sort=updated&per_page=100`;
+  const ALL = 'All';
 
   const statusEl = document.querySelector('#projects-status');
   const gridEl = document.querySelector('#projects-grid');
+  const filtersEl = document.querySelector('#filters');
 
   // ---------- 상태 ----------
   const state = {
     status: 'idle', // 'idle' | 'loading' | 'success' | 'error'
     repos: [],
+    filter: ALL,
     errorMessage: '',
   };
 
@@ -66,8 +70,33 @@
   `;
 
   // ---------- 렌더링 ----------
+  const getLanguages = (repos) => [ALL, ...new Set(repos.map(({ language }) => language ?? 'etc'))];
+
+  const getVisibleRepos = () => {
+    const { repos, filter } = state;
+    if (filter === ALL) return repos;
+    return repos.filter(({ language }) => (language ?? 'etc') === filter);
+  };
+
+  const renderFilters = () => {
+    if (state.status !== 'success' || state.repos.length === 0) {
+      filtersEl.innerHTML = '';
+      return;
+    }
+    filtersEl.innerHTML = getLanguages(state.repos)
+      .map(
+        (lang) => `
+          <button type="button" class="filter-btn ${lang === state.filter ? 'active' : ''}"
+            data-lang="${escapeHTML(lang)}" aria-pressed="${lang === state.filter}">
+            ${escapeHTML(lang)}
+          </button>`
+      )
+      .join('');
+  };
+
   const render = () => {
-    const { status, repos, errorMessage } = state;
+    const { status, errorMessage } = state;
+    renderFilters();
 
     if (status === 'loading') {
       statusEl.innerHTML = loadingTemplate();
@@ -82,13 +111,14 @@
     }
 
     if (status === 'success') {
-      if (repos.length === 0) {
+      const visible = getVisibleRepos();
+      if (visible.length === 0) {
         statusEl.innerHTML = emptyTemplate();
         gridEl.innerHTML = '';
         return;
       }
       statusEl.innerHTML = '';
-      gridEl.innerHTML = repos.map(cardTemplate).join('');
+      gridEl.innerHTML = visible.map(cardTemplate).join('');
     }
   };
 
@@ -109,15 +139,21 @@
 
       const data = await response.json();
       const repos = data.filter(({ fork }) => !fork); // 포크한 저장소는 제외
-      setState({ status: 'success', repos });
+      setState({ status: 'success', repos, filter: ALL });
     } catch (error) {
       const message = error instanceof TypeError ? '네트워크 연결을 확인해주세요.' : error.message;
       setState({ status: 'error', errorMessage: message });
     }
   };
 
-  // ---------- 이벤트 ----------
-  // 재시도 버튼은 render()로 새로 만들어지므로 부모 요소에 리스너를 건다 (이벤트 위임)
+  // ---------- 이벤트 (이벤트 위임) ----------
+  // 버튼들은 render()로 매번 새로 만들어지므로 부모 요소에 한 번만 리스너를 건다
+  filtersEl.addEventListener('click', (event) => {
+    const button = event.target.closest('.filter-btn');
+    if (!button) return;
+    setState({ filter: button.dataset.lang });
+  });
+
   statusEl.addEventListener('click', (event) => {
     if (event.target.closest('#retry-btn')) fetchRepos();
   });
