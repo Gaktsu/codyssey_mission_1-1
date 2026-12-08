@@ -196,6 +196,13 @@ textarea {
   transition: transform var(--transition), opacity var(--transition), visibility var(--transition);
 }
 
+/* 햄버거 클릭 시 .active 토글 */
+.nav__menu.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
 .nav__link {
   font-weight: 500;
   transition: color var(--transition);
@@ -245,6 +252,17 @@ textarea {
   background-color: var(--color-text);
   border-radius: 2px;
   transition: transform var(--transition), opacity var(--transition);
+}
+
+/* 햄버거 → X 아이콘 */
+.hamburger.active .hamburger__bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.hamburger.active .hamburger__bar:nth-child(2) {
+  opacity: 0;
+}
+.hamburger.active .hamburger__bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
 }
 
 /* =========================================================
