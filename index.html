@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gaktsu의 포트폴리오 웹사이트">
+  <title>Gaktsu | Portfolio</title>
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="주 메뉴">
+      <a href="#hero" class="nav__logo">Gaktsu<span>.</span></a>
+
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="다크 모드로 전환">
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+        <button type="button" class="hamburger" id="hamburger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+          <span class="hamburger__bar"></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="container hero__inner">
+        <p class="hero__greeting">Hello! 👋</p>
+        <h1 class="hero__title">I am <span class="hero__name">Gaktsu</span>.</h1>
+        <p class="hero__subtitle">Frontend Developer</p>
+        <div class="hero__cta">
+          <a href="#projects" class="btn btn--primary">View Projects</a>
+          <a href="#contact" class="btn btn--outline">Contact</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal">About Me</h2>
+        <div class="about reveal">
+          <img src="images/profile.svg" alt="Gaktsu의 프로필 일러스트" class="about__img" width="200" height="200">
+          <div class="about__text">
+            <p>안녕하세요, 웹 개발을 공부하고 있는 <strong>Gaktsu</strong>입니다.</p>
+            <p>HTML, CSS, JavaScript의 기초를 단단히 다진 뒤 React로 나아가는 것을 목표로 하고 있습니다.
+              사용자의 행동이 화면 변화로 이어지는 과정을 이해하고 직접 만드는 것을 좋아합니다.</p>
+            <ul class="about__facts">
+              <li><strong>관심 분야</strong> 프론트엔드, 웹 접근성</li>
+              <li><strong>현재 목표</strong> 순수 JS → React 전환</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal">Skills</h2>
+        <ul class="skills">
+          <li class="skill reveal"><span class="skill__icon" aria-hidden="true">🧱</span><h3>HTML5</h3><p>시맨틱 마크업, 접근성</p></li>
+          <li class="skill reveal"><span class="skill__icon" aria-hidden="true">🎨</span><h3>CSS3</h3><p>Flexbox, Grid, 반응형</p></li>
+          <li class="skill reveal"><span class="skill__icon" aria-hidden="true">⚡</span><h3>JavaScript</h3><p>ES6+, DOM, 비동기</p></li>
+          <li class="skill reveal"><span class="skill__icon" aria-hidden="true">🌿</span><h3>Git &amp; GitHub</h3><p>버전 관리, Pages 배포</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal">Projects</h2>
+        <p class="section__desc reveal">GitHub API로 불러온 저장소 목록입니다.</p>
+
+        <!-- 로딩/에러/빈 상태 메시지가 렌더링되는 영역 -->
+        <div class="projects__status" id="projects-status" aria-live="polite"></div>
+        <!-- 성공 상태일 때 카드가 렌더링되는 영역 -->
+        <div class="projects" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--alt" id="contact">
+      <div class="container">
+        <h2 class="section__title reveal">Contact</h2>
+        <form class="form reveal" id="contact-form" novalidate>
+          <div class="form__group">
+            <label for="name" class="form__label">이름</label>
+            <input type="text" id="name" name="name" class="form__input" placeholder="홍길동" autocomplete="name">
+            <p class="form__error" id="name-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label for="email" class="form__label">이메일</label>
+            <input type="email" id="email" name="email" class="form__input" placeholder="you@example.com" autocomplete="email">
+            <p class="form__error" id="email-error" aria-live="polite"></p>
+          </div>
+          <div class="form__group">
+            <label for="message" class="form__label">메시지</label>
+            <textarea id="message" name="message" class="form__input form__textarea" rows="5" placeholder="문의 내용을 입력해주세요."></textarea>
+            <p class="form__error" id="message-error" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn--primary form__submit">Send</button>
+          <p class="form__success" id="form-success" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; 2026 Gaktsu. All rights reserved.</p>
+      <ul class="footer__social">
+        <li><a href="https://github.com/Gaktsu" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
