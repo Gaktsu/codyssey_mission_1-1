@@ -1,4 +1,4 @@
-# Gaktsu Portfolio
+# README
 
 외부 라이브러리 없이 **순수 HTML / CSS / JavaScript**로 만든 반응형 포트폴리오 웹사이트입니다.
 GitHub API로 내 저장소 목록을 불러와 Projects 섹션에 동적으로 렌더링합니다.
