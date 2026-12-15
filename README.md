@@ -73,7 +73,7 @@ GitHub API로 내 저장소 목록을 불러와 Projects 섹션에 동적으로 
 
 | 데스크톱 | 모바일 | 다크 모드 |
 |---|---|---|
-| ![데스크톱](images/screenshots/desktop.png) | ![모바일](images/screenshots/mobile.png) | ![다크 모드](images/screenshots/dark.png) |
+| ![데스크톱](images/Desktop_light.png) | ![모바일](images/Mobile.png) | ![다크 모드](images/Desktop.png) |
 
 ## 로컬 실행
 
